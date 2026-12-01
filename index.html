@@ -151,12 +151,16 @@ let svc = null, picked = [], start = null, end = null;
 let view = new Date(); view.setDate(1);
 
 ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(d => $("dows").insertAdjacentHTML("beforeend", `<div class="dow">${d}</div>`));
-
+/*
 function isOff(s){
   if (s >= "2027-03-01") return true;
   if (s < today || CONFIG.blocked.includes(s)) return true;
   if (svc === "daycare" && [0,5].includes(parse(s).getDay())) return true;
   return false;
+}
+*/
+ function isOff(s){
+  return true; // 모든 날짜 예약 차단
 }
 const rate = s => RATES[svc][CONFIG.holidays.includes(s) ? 1 : 0];
 
